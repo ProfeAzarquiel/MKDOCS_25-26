@@ -1268,6 +1268,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#instalacion-del-sistema-operativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INSTALACIÓN DEL SISTEMA OPERATIVO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recuperacion-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RECUPERACIÓN DEL SISTEMA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CREACIÓN DE IMÁGENES
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1549,6 +1582,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#instalacion-del-sistema-operativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INSTALACIÓN DEL SISTEMA OPERATIVO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recuperacion-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RECUPERACIÓN DEL SISTEMA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CREACIÓN DE IMÁGENES
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1620,6 +1686,7 @@
 <li><strong>CE 1.4.</strong> Se han establecido los parámetros de configuración (hardware y software) de un equipo microinformático con las utilidades específicas.</li>
 <li><strong>CE 1.6.</strong> Se han ejecutado utilidades de chequeo y diagnóstico.</li>
 <li><strong>CE 1.7.</strong> Se han identificado averías y sus causas.</li>
+<li><strong>CE 1.9.</strong> Se han utilizado protocolos estándar de comunicación inalámbrica entre dispositivos.</li>
 <li><strong>CE 3.1.</strong> Se han identificado los soportes de memoria auxiliar adecuados para el almacenaje y restauración de imágenes de software.</li>
 <li><strong>CE 3.2.</strong> Se ha reconocido la diferencia entre una instalación estándar y una preinstalación o imagen de software.</li>
 <li><strong>CE 3.3.</strong> Se han identificado y probado las distintas secuencias de arranque configurables en un equipo.</li>
@@ -1854,26 +1921,49 @@
 </tbody>
 </table>
 <h3 id="modificacion-del-orden-de-arranque"><span style="color: var(--fh-secondary-color);">MODIFICACIÓN DEL ORDEN DE ARRANQUE</span></h3>
-<p>Próximamente ... <img alt="🚧" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6a7.svg" title=":construction:" /></p>
-<!-- ### 1.3. La secuencia de arranque y sus modos
-
-- **Qué es:** lista priorizada de dispositivos que el firmware consulta en orden. En UEFI cada entrada apunta a un archivo de arranque concreto, por lo que un mismo disco puede tener varias entradas ([Dell](https://dl.dell.com/manuals/common/dellemc-boot-mode-bios-uefi.pdf)).
-- **Cómo se cambia:** de forma permanente desde el Setup (Supr, F2 o F10 según fabricante), o de forma puntual con el Boot Menu (F8, F11, F12 o Esc) sin modificar la configuración guardada.
-- **Modos de arranque configurables:**
-  - **Disco interno:** arranque diario del sistema instalado.
-  - **USB:** el firmware carga el cargador del USB como si fuera un disco; instalación de sistemas y medios live.
-  - **Unidad óptica:** arranque desde CD/DVD (norma El Torito); equipos antiguos y discos de rescate.
-  - **Red (PXE):** la tarjeta de red descarga el cargador por DHCP y TFTP; base del despliegue masivo de aulas.
-  - **Multiarranque:** un gestor (GRUB) ofrece un menú con varios sistemas instalados.
-- **CSM/Legacy Boot:** modo de compatibilidad de las placas UEFI para arrancar medios antiguos estilo BIOS; conviene desactivarlo cuando no se usa. -->
-
-<figure style="float:right;">
-    <img alt="Ejecutar PowerShell como Administrador" src="https://www.solvetic.com/uploads/monthly_10_2019/tutorials-9832-0-59627700-1572281022.png" width="300" />
+<p>Como hemos podido ver en la secuencia de arranque, el firmware de la placa base (almacenado en la Memoria ROM), conocido tradicionalmente como BIOS y más actualmente como UEFI, es el primer software que se ejecuta al encender el equipo. Su función es inicializar y comprobar el hardware (<em>POST - Power-On Self-Test</em>) y localizar un dispositivo con un gestor de arranque válido para cederle el control. Como venimos mencionando, existen dos posibles módelos de firmware:</p>
+<h4 id="arquitecturas-firmware"><span style="color: var(--fh-tertiary-color);">ARQUITECTURAS FIRMWARE</span></h4>
+<ul>
+<li><strong>Legacy BIOS</strong> (Basic Input/Output System): Arquitectura tradicional de 16 bits. Busca el código de arranque en el primer sector (MBR) de la unidad seleccionada. Limita el direccionamiento de discos a 2 TiB.</li>
+<li><strong>UEFI</strong> (<em>Unified Extensible Firmware Interface</em>): Estándar moderno de 32/64 bits. Trabaja con tablas de particiones GPT, admite discos mayores de 2 TiB, utiliza archivos ejecutables <code>.efi</code> alojados en una partición específica (ESP) y ofrece soporte nativo para red y periféricos.</li>
+</ul>
+<h4 id="modos-de-arranque-configurables"><span style="color: var(--fh-tertiary-color);">MODOS DE ARRANQUE CONFIGURABLES</span></h4>
+<ul>
+<li><strong>Disco interno:</strong> es el arranque común del sistema instalado.</li>
+<li><strong>USB:</strong> el firmware carga el cargador del USB como si fuera un disco; instalación de sistemas y medios live.</li>
+<li><strong>Unidad óptica:</strong> arranque desde CD/DVD; equipos antiguos y discos de rescate.</li>
+<li><strong>Red (PXE):</strong> la tarjeta de red descarga el cargador por DHCP y TFTP; base del despliegue masivo de aulas.</li>
+<li><strong>Multiarranque:</strong> un gestor (GRUB) ofrece un menú con varios sistemas operativos instalados.</li>
+</ul>
+<h4 id="parametros-clave-de-configuracion"><span style="color: var(--fh-tertiary-color);">PARÁMETROS CLAVE DE CONFIGURACIÓN</span></h4>
+<ul>
+<li><strong>Boot Order / Priority:</strong> Lista jerárquica almacenada en la memoria no volátil (NVRAM/CMOS) que determina qué dispositivos consulta el firmware para iniciar el sistema operativo y en qué orden. Lo encontraremos dentro del apartado <em><code>Boot</code></em>.</li>
+<li><strong>One-Time Boot Menu:</strong> Menú de selección puntual (accesible mediante teclas como <code>F8</code>, <code>F11</code>, <code>F12</code> o <code>Esc</code>) que permite arrancar desde un medio externo una sola vez sin modificar la configuración permanente.</li>
+<li><strong>Secure Boot:</strong> Mecanismo de UEFI que verifica la firma digital del gestor de arranque antes de ejecutarlo, bloqueando software no autorizado o <em>bootkits</em>. Suele localizarse dentro del apartado <em><code>Security</code></em>.</li>
+<li><strong>CSM (<em>Compatibility Support Module</em>):</strong> Módulo que emula una BIOS tradicional dentro de UEFI para permitir el arranque de sistemas operativos antiguos.</li>
+<li><strong>PXE (<em>Preboot Execution Environment</em>):</strong> Protocolo que permite arrancar el equipo a través de la tarjeta de red descargando una imagen desde un servidor DHCP/TFTP.</li>
+<li><strong>CPU Virtualization:</strong> Permite la ejecución de máquinas virtuales y otros sistemas operativos o entornos aislados de forma rápida y segura osbre un mismo equipo físico. Suele encontrarse dentro de los apartados <em><code>Advanced / Configuración avanzada</code></em>, <em><code>CPU Configuration</code></em> o <em><code>Security</code></em>; y podemos encontrarlo bajo diferentes nombres según el fabricante, como <em>Intel Virtualization Technology</em> o <em>VT-x</em> para procesadores Intel; y <em>SVM Mode</em> o <em>AMD-V</em> en procesadores AMD.</li>
+</ul>
+<h3 id="laboratorio-orden-de-arranque"><span style="color: var(--fh-secondary-color);"><mark class="critic"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M348.8 32C340.7 46.1 336 62.5 336 80v16H64v224h272v64H64c-35.3 0-64-28.7-64-64V96c0-35.3 28.7-64 64-64zM336 432c0 17.5 4.7 33.9 12.8 48H120c-13.3 0-24-10.7-24-24s10.7-24 24-24zm96-400h96c26.5 0 48 21.5 48 48v352c0 26.5-21.5 48-48 48h-96c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48m24 64c-13.3 0-24 10.7-24 24s10.7 24 24 24h48c13.3 0 24-10.7 24-24s-10.7-24-24-24zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24h48c13.3 0 24-10.7 24-24s-10.7-24-24-24zm56 144a32 32 0 1 0-64 0 32 32 0 1 0 64 0"/></svg></span> LABORATORIO ORDEN DE ARRANQUE</mark></span></h3>
+<ol>
+<li><strong>Acceder al firmware de la placa base (BIOS/UEFI):</strong> Encender o reiniciar el equipo y pulsar repetidamente la tecla de acceso, la cual varía según el fabricante, siendo las más comunes <code>F2</code>, <code>F10</code>, <code>Esc</code> o <code>Supr</code>; durante la pantalla inicial del arranque.</li>
+<li><strong>Verificar el modo de arranque:</strong> Localizar la pestaña <em>Boot</em> o <em>Security</em> y comprobar si el sistema opera en modo <strong>UEFI nativo</strong> o <strong>Legacy/CSM</strong>. Desactivar <em>Secure Boot</em> temporalmente solo si se va a arrancar una herramienta de mantenimiento sin firma digital.</li>
+<li><strong>Configurar la prioridad permanente:</strong> En el apartado <em>Boot Option Priorities</em>, situar en primera posición la interfaz deseada (por ejemplo, <em>UEFI: USB Device</em>) y desplazar el disco duro interno a una posición secundaria.</li>
+<li><strong>Guardar y salir:</strong> Pulsar <code>F10</code> (<em>Save &amp; Exit</em>) para escribir los cambios en la NVRAM y reiniciar el sistema.</li>
+<li><strong>Verificar desde el menú de arranque</strong> (<em>One-Time Boot Menu</em>): En un segundo reinicio, pulsar la tecla del <em>Boot Menu</em> (<code>F12</code> / <code>F11</code>), y comprobar que aparece el dispositivo externo en el listado y posición que indicamos. Luego seleccionamos el BootManager o la Unidad de almacenamiento que suela usar ese equipo, para iniciar el sistema con normalidad.</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Diferencia entre menú BIOS/UEFI y Menú de Arranque</p>
+<p>El menú <strong>BIOS/UEFI</strong> (<code>F2</code>, <code>F10</code>, <code>Supr</code>, o <code>Esc</code>) sirve para configurar y cambiar ajustes del hardware y del arranque <strong>de forma permanente</strong>; mientras que el <strong>menú de arranque</strong> (<code>F12</code>) sirve para elegir desde qué unidad arrancar <strong>solo en ese encendido</strong> (por ejemplo desde un <em>USB Booteable</em>).</p>
+</div>
+<figure style="float:right;margin-left:2rem;">
+    <img alt="Ejecutar PowerShell como Administrador" src="https://www.solvetic.com/uploads/monthly_10_2019/tutorials-9832-0-59627700-1572281022.png" width="250" />
     <small><figcaption>Ejecutar PowerShell como Administrador</figcaption></small>
 </figure>
+<p><br></p>
 <h2 id="herramientas-nativas-de-chequeo-y-diagnostico"><span style="color: var(--fh-primary-color);">HERRAMIENTAS NATIVAS DE CHEQUEO Y DIAGNÓSTICO</span></h2>
 <p>Windows incorpora una serie herramientas de forma nativa para chequear y diagnosticar el estado del hardware y componentes principales del equipo.</p>
-<p>A la hora de ejecutarlas, se recomienda hacerlo <strong>desde PowerShell</strong>, con la opción de <strong><em>Ejecutar como Administrador</em></strong>:</p>
+<p>A la hora de ejecutarlas, se recomienda hacerlo <strong>desde PowerShell</strong>, con la opción de <mark class="critic"><strong><em>Ejecutar como Administrador</em></strong></mark>:</p>
 <p><br></p>
 <ul>
 <li><strong><code>chkdsk</code></strong>: Analiza el sistema de archivos y el estado físico de los discos duros en busca de sectores defectuosos.
@@ -1954,27 +2044,251 @@
 <li><strong><code>perfmon</code></strong>: Lanza el <strong>Monitor de rendimiento</strong> para detectar cuellos de botella en tiempo real. Aquí podemos ver la carga de trabajo actual que está teniendo cada componente.</li>
 </ul>
 <h2 id="creacion-de-medios-de-instalacion"><span style="color: var(--fh-secondary-color);">CREACIÓN DE MEDIOS DE INSTALACIÓN</span></h2>
-<p><strong>Criterios relacionados:</strong> CE 3.3 (arranque desde USB), CE 3.5 (utilidades y soportes).</p>
-<h3 id="31-del-iso-al-usb-arrancable">3.1. Del ISO al USB arrancable</h3>
+<p>Un medio de instalación arrancable es un dispositivo externo que contiene tanto los ficheros del sistema operativo como los sectores de arranque necesarios para que el firmware del equipo pueda iniciarlo sin depender del disco duro interno.</p>
+<ul>
+<li><strong>Formatos de imagen habituales:</strong></li>
+<li><strong>ISO (ISO 9660 / UDF):</strong> Archivo contenedor que replica exactamente la estructura lógica y de arranque de un disco óptico.</li>
+<li><strong>WIM / ESD:</strong> Formatos basados en archivos empleados por Windows para comprimir y almacenar una o varias ediciones del sistema operativo.</li>
+<li><strong>Compatibilidad entre esquema de partición y firmware:</strong></li>
+<li>Para arrancar en <strong>UEFI</strong>, el medio suele requerir una partición <strong>FAT32</strong>. Como FAT32 no soporta archivos individuales superiores a 4 GiB, las herramientas modernas dividen el archivo <code>install.wim</code> o emplean un controlador auxiliar NTFS en el arranque.</li>
+<li><strong>Herramientas principales:</strong></li>
+<li><strong>Rufus:</strong> Utilidad para Windows que formatea la unidad USB, configura el esquema de particiones (GPT para UEFI o MBR para BIOS) y vuelca el contenido de una ISO.</li>
+<li><strong>Ventoy:</strong> Gestor de arranque multi-ISO. Prepara el pendrive una única vez creando una partición oculta de arranque y otra de datos donde basta con copiar y pegar archivos <code>.iso</code> directamente.</li>
+<li><strong>Comando <code>dd</code> (Linux):</strong> Herramienta de consola que realiza una copia directa bloque a bloque a bajo nivel desde una imagen híbrida hacia un dispositivo de almacenamiento.</li>
+</ul>
+<h3 id="guia-abreviada-de-laboratorio">Guía abreviada de laboratorio</h3>
+<h4 id="metodo-a-creacion-estandar-con-rufus-entorno-windows">Método A: Creación estándar con Rufus (Entorno Windows)</h4>
+<ol>
+<li>Insertar una unidad USB de al menos 8 GB y ejecutar <strong>Rufus</strong>.</li>
+<li>Seleccionar el dispositivo USB en el desplegable superior y pulsar <em>SELECCIONAR</em> para cargar el archivo <code>.iso</code> del sistema operativo.</li>
+<li>Configurar el <strong>Esquema de partición</strong> en <strong>GPT</strong> y el <strong>Sistema destino</strong> en <strong>UEFI (no CSM)</strong> (o seleccionar MBR / BIOS si el equipo destino es antiguo).</li>
+<li>Mantener el sistema de archivos propuesto por la herramienta, pulsar <em>EMPEZAR</em> y confirmar el borrado completo de la unidad USB.</li>
+</ol>
+<h4 id="metodo-b-grabacion-a-bajo-nivel-en-gnulinux-dd">Método B: Grabación a bajo nivel en GNU/Linux (<code>dd</code>)</h4>
+<ol>
+<li>Identificar la ruta exacta del pendrive conectado ejecutando <code>lsblk</code> (ejemplo: <code>/dev/sdb</code>, nunca una partición como <code>/dev/sdb1</code>).</li>
+<li>Asegurarse de que ninguna partición de la unidad esté montada (<code>sudo umount /dev/sdb*</code>).</li>
+<li>Ejecutar el volcado bit a bit:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>ruta/imagen.iso<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/sdb<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>4M<span class="w"> </span><span class="nv">status</span><span class="o">=</span>progress<span class="w"> </span><span class="nv">oflag</span><span class="o">=</span>sync
+</span></code></pre></div></li>
+<li>Esperar a que finalice el volcado y devuelva el <em>prompt</em> antes de extraer el dispositivo.</li>
+</ol>
+<h3 id="del-iso-al-usb-de-arranque"><span style="color: var(--fh-secondary-color);">DEL ISO AL USB DE ARRANQUE</span></h3>
 <p>Un medio de instalación se prepara a partir de la imagen ISO oficial del sistema o de la utilidad (Windows 10/11, GParted Live, Clonezilla Live). El proceso general:</p>
 <ol>
 <li><strong>Descargar la ISO desde la fuente oficial</strong> y anotar la suma de comprobación publicada (SHA-256).</li>
 <li><strong>Verificar la integridad</strong> de la descarga comparando sumas (en Windows, <code>certutil -hash archivo.iso SHA256</code>).</li>
-<li><strong>Volcar la ISO a un USB</strong> con una utilidad de creación de medios.</li>
+<li><strong>Volcar la ISO a un USB</strong> con una <a href="#utilidades-de-creacion-de-medios">utilidad de creación de medios</a>.</li>
 <li><strong>Probar el medio</strong> arrancándolo en un equipo de prácticas con la secuencia de arranque adecuada.</li>
 </ol>
-<h3 id="32-utilidades-de-creacion-de-medios">3.2. Utilidades de creación de medios</h3>
+<h3 id="utilidades-de-creacion-de-medios"><span style="color: var(--fh-secondary-color);">UTILIDADES DE CREACIÓN DE MEDIOS</span></h3>
 <ul>
-<li><strong><a href="https://rufus.ie/es/">Rufus</a>:</strong> crea USB arrancables desde ISO, con elección de esquema de particiones (GPT/UEFI o MBR/BIOS) y sistema de archivos. Es la opción estándar para un solo medio.</li>
-<li><strong><a href="https://www.ventoy.net/">Ventoy</a>:</strong> permite copiar varias ISO a un mismo USB tal cual y elegir entre ellas desde un menú al arrancar; ideal para un técnico que lleva varias herramientas (GParted, Clonezilla, instaladores).</li>
-<li><strong>Media Creation Tool de Windows:</strong> descarga y prepara el medio oficial de instalación de Windows.</li>
+<li><strong><a href="https://rufus.ie/es/" target="_blank">Rufus</a>:</strong> crea USB booteables a partir de una ISO, con elección de esquema de particiones (GPT/UEFI o MBR/BIOS) y sistema de archivos. Es la opción estándar para un solo medio.</li>
+<li><strong><a href="https://www.ventoy.net/" target="_blank">Ventoy</a>:</strong> permite copiar varias ISO a un mismo USB tal cual y elegir entre ellas desde un menú al arrancar; ideal para un técnico que lleva varias herramientas (GParted, Clonezilla, instaladores).</li>
+<li><strong><a href="https://www.microsoft.com/es-es/software-download/windows11#:~:text=Antes%20de%20empezar%20a%20usar%20la%20herramienta%20de%20creaci%C3%B3n%20de%20medios" target="_blank">Media Creation Tool de Windows</a>:</strong> descarga y prepara el medio oficial de instalación de Windows.</li>
 </ul>
-<h3 id="33-consideraciones-practicas">3.3. Consideraciones prácticas</h3>
+<h4 id="consideraciones-a-tener-en-cuenta"><span style="color: var(--fh-tertiary-color);">CONSIDERACIONES A TENER EN CUENTA</span></h4>
 <ul>
 <li>El USB se <strong>borra por completo</strong> al crear el medio: verificar dos veces el dispositivo seleccionado.</li>
-<li>El <strong>sistema de archivos</strong> del USB viene determinado por la utilidad y el esquema elegido; el límite de 4 GiB por archivo de FAT32 condiciona los medios de más de 4 GiB (los instaladores modernos de Windows lo dividen en varias partes por esto).</li>
-<li>El medio debe ser <strong>arrancable en el modo correcto</strong>: un USB preparado para UEFI/GPT puede no arrancar en un equipo configurado en modo legacy, y viceversa.</li>
+<li>El <strong>sistema de archivos</strong> del USB viene determinado por la utilidad y el esquema elegido; el límite de 4 GB por archivo de FAT32 (ideal para Linux y arranque UEFI) condiciona los medios de más de 4 GiB como pueden ser las imagenes de Windows. Para estos casos utilizamos NTFS, muy habitual para sistemas Windows (aunque los instaladores modernos de Windows lo dividen en varias partes, para poder usarse con FAT32).</li>
+<li>El medio debe ser <strong>booteable en el modo correcto</strong>: un USB preparado para UEFI/GPT puede no arrancar en un equipo configurado en modo legacy, y viceversa.</li>
 </ul>
+<h2 id="instalacion-del-sistema-operativo"><span style="color: var(--fh-primary-color);">INSTALACIÓN DEL SISTEMA OPERATIVO</span></h2>
+<p>La instalación es el proceso mediante el cual se despliegan, configuran y enlazan los archivos del núcleo (<em>kernel</em>), las bibliotecas, los servicios y el gestor de arranque de un sistema operativo sobre el hardware preparado.</p>
+<ul>
+<li><strong>Modalidades de instalación:</strong></li>
+<li><strong>Instalación limpia:</strong> Formatea la partición destino y despliega el sistema desde cero. Garantiza la ausencia de errores heredados o software malicioso previo.</li>
+<li><strong>Actualización (<em>Upgrade</em>):</strong> Sustituye el sistema operativo existente por una versión superior conservando programas instalados, configuraciones y perfiles de usuario.</li>
+<li><strong>Arranque múltiple (<em>Dual-Boot</em>):</strong> Instalación de dos o más sistemas operativos en particiones separadas del mismo equipo, gestionados al inicio mediante un menú de selección (como GRUB2).</li>
+<li><strong>Instalación desatendida:</strong> Automatización del proceso sin intervención humana mediante archivos de respuesta con parámetros predefinidos (<code>autounattend.xml</code> en Windows, <em>Preseed</em> o <em>Kickstart</em> en Linux).</li>
+</ul>
+<h3 id="guia-abreviada-de-laboratorio_1">Guía abreviada de laboratorio</h3>
+<ol>
+<li><strong>Arrancar desde el medio de instalación:</strong> Seleccionar el USB preparado en el <em>Boot Menu</em> del equipo.</li>
+<li><strong>Configurar parámetros regionales:</strong> Elegir el idioma de instalación, formato de fecha/hora y distribución de teclado (<em>Español</em>).</li>
+<li><strong>Seleccionar tipo de instalación y destino:</strong> Elegir <em>Instalación personalizada / Avanzada</em>, seleccionar la partición previamente preparada (o crearla en este paso) y asignar el punto de montaje raíz (<code>/</code> en Linux; unidad <code>C:</code> en Windows).</li>
+<li><strong>Ejecutar la copia y expansión de archivos:</strong> Esperar a que el asistente transfiera los archivos, instale el gestor de arranque (BCD o GRUB2) y reinicie el equipo (retirar el USB cuando se indique para evitar reiniciar el instalador).</li>
+<li><strong>Completar la configuración inicial (<em>OOBE</em>):</strong> Definir el nombre del equipo (<em>hostname</em>), configurar la red, crear la cuenta de administrador local y ajustar las opciones de privacidad.</li>
+<li><strong>Realizar tareas post-instalación:</strong> Comprobar en el <em>Administrador de dispositivos</em> (Windows) o mediante <code>lspci -k</code> (Linux) que todos los controladores (<em>drivers</em>) están instalados correctamente, aplicar las actualizaciones de seguridad del sistema y verificar la conectividad de red.</li>
+</ol>
+<h3 id="creacion-de-particiones"><span style="color: var(--fh-secondary-color);">CREACIÓN DE PARTICIONES</span></h3>
+<p>Particionar consiste en dividir una unidad física de almacenamiento en regiones lógicas independientes denominadas volúmenes o particiones. Su función es aislar el sistema operativo de los datos de usuario (facilitando formateos sin pérdida de información), permitir la instalación de varios sistemas operativos y estructurar los archivos de arranque.</p>
+<ul>
+<li><strong>Tablas de particiones:</strong></li>
+<li><strong>MBR (<em>Master Boot Record</em>):</strong> Estructura clásica situada en el primer sector del disco (LBA 0). Soporta discos de hasta <strong>2 TiB</strong> y un máximo de <strong>4 particiones primarias</strong> (o 3 primarias y 1 extendida que contiene unidades lógicas).</li>
+<li><strong>GPT (<em>GUID Partition Table</em>):</strong> Estándar asociado a UEFI. Soporta discos superiores a 2 TiB, permite hasta <strong>128 particiones</strong> por defecto sin distinción entre primarias o lógicas, incorpora un MBR protector para evitar corrupción por herramientas antiguas y guarda una copia de seguridad de la tabla al final del disco verificada mediante <strong>CRC32</strong>.</li>
+<li><strong>Particiones estructurales imprescindibles:</strong></li>
+<li><strong>ESP (<em>EFI System Partition</em>):</strong> Partición FAT32 (100–512 MB) que almacena los cargadores de arranque <code>.efi</code>.</li>
+<li><strong>MSR (<em>Microsoft Reserved Partition</em>):</strong> Partición reservada sin formato (16 MB) que Windows utiliza en discos GPT para gestión interna.</li>
+<li><strong>Swap (Área de intercambio):</strong> Espacio dedicado en sistemas Linux para paginar memoria RAM al disco cuando esta se agota o al hibernar.</li>
+<li><strong>Sistemas de archivos:</strong> Estructura lógica que organiza los ficheros dentro de una partición. Destacan <strong>NTFS</strong> (Windows; soporta <em>journaling</em>, permisos ACL y archivos grandes), <strong>ext4 / XFS</strong> (Linux; alto rendimiento y <em>journaling</em>) y <strong>exFAT</strong> (memorias flash multiplataforma sin límite de 4 GiB).</li>
+</ul>
+<h3 id="guia-abreviada-de-laboratorio_2">Guía abreviada de laboratorio</h3>
+<ol>
+<li><strong>Iniciar la herramienta de particionado:</strong> Arrancar un entorno gráfico como <strong>GParted</strong> (desde un Live USB) o abrir la consola de instalación y ejecutar <code>diskpart</code> (Windows) o <code>fdisk</code> / <code>gdisk</code> (Linux).</li>
+<li><strong>Crear la tabla de particiones (si el disco es nuevo):</strong> Seleccionar el disco objetivo (<code>/dev/sda</code>) y crear una nueva tabla de particiones de tipo <strong>GPT</strong> (en GParted: <em>Dispositivo → Crear tabla de particiones → gpt</em>).</li>
+<li><strong>Crear la partición de arranque (en entornos UEFI):</strong> Asignar un tamaño de <strong>512 MB</strong>, formato <strong>FAT32</strong> y marcar las banderas (<em>flags</em>) <code>boot</code> y <code>esp</code>.</li>
+<li><strong>Crear la partición del sistema operativo:</strong> Asignar el espacio deseado (ej. 60 GB) y formatear en <strong>NTFS</strong> (Windows) o <strong>ext4</strong> (Linux).</li>
+<li><strong>Crear la partición de datos (y Swap si procede):</strong> Asignar el espacio restante para datos de usuario (NTFS o ext4) y, en sistemas Linux, reservar un volumen específico marcado como <code>linux-swap</code>.</li>
+<li><strong>Aplicar operaciones:</strong> Confirmar y aplicar los cambios pendientes para escribir la estructura física en el disco.</li>
+</ol>
+<h3 id="instalacion-estandar-vs-preinstalacion"><span style="color: var(--fh-secondary-color);">INSTALACIÓN ESTANDAR vs PREINSTALACIÓN</span></h3>
+<p>En entornos profesionales, instalar equipos uno a uno resulta inviable cuando el parque informático crece. Diferenciar ambos métodos permite optimizar los tiempos de despliegue.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aspecto</th>
+<th style="text-align: left;">Instalación Estándar (Manual)</th>
+<th style="text-align: left;">Preinstalación (Despliegue por Imagen)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mecánica</strong></td>
+<td style="text-align: left;">Ejecución completa del asistente de instalación en cada equipo por separado.</td>
+<td style="text-align: left;">Clonación directa de una imagen maestra previamente configurada sobre el disco destino.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tiempo empleado</strong></td>
+<td style="text-align: left;">Elevado (45–90 min por equipo incluyendo software base y actualizaciones).</td>
+<td style="text-align: left;">Muy reducido (5–15 min por equipo; desplegable en paralelo a decenas de equipos).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Estandarización</strong></td>
+<td style="text-align: left;">Baja; sujeta a omisiones o diferencias de configuración manual.</td>
+<td style="text-align: left;">Total; todos los equipos son réplicas idénticas en software, permisos y ajustes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hardware destino</strong></td>
+<td style="text-align: left;">Cualquier equipo compatible (detección dinámica de controladores).</td>
+<td style="text-align: left;">Requiere hardware idéntico o una imagen generalizadas independiente del hardware.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Generalización del sistema (Sysprep):</strong> Cuando se prepara una imagen maestra en Windows para clonarla en otros equipos, es obligatorio generalizarla. Cada instalación de Windows genera un identificador único de seguridad (<strong>SID</strong> - <em>Security Identifier</em>) y guarda información específica de sus controladores. Si se clona sin generalizar, se producirán conflictos de red y autenticación en dominios Active Directory. La herramienta <strong>Sysprep</strong> elimina estos identificadores únicos y deja el sistema listo para arrancar en modo OOBE en el equipo destino.</li>
+</ul>
+<h3 id="guia-abreviada-de-laboratorio_3">Guía abreviada de laboratorio</h3>
+<ol>
+<li><strong>Preparar el equipo modelo (Máquina Maestra):</strong> Realizar una instalación limpia en un equipo de referencia, instalar todas las actualizaciones críticas y desplegar las aplicaciones corporativas necesarias (navegadores, suites ofimáticas, utilidades).</li>
+<li><strong>Limpiar archivos temporales:</strong> Eliminar cachés de instalación y perfiles de prueba innecesarios para reducir el tamaño final de la imagen.</li>
+<li><strong>Generalizar la instalación (Windows):</strong> Abrir una consola como administrador y ejecutar:
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>C:\Windows\System32\Sysprep\sysprep.exe /generalize /oobe /shutdown
+</span></code></pre></div></li>
+<li><strong>Verificar el apagado:</strong> Esperar a que Sysprep procese el sistema y apague el equipo automáticamente. <strong>No volver a arrancar</strong> este equipo desde su disco duro antes de capturar su imagen, ya que se regeneraría el SID y se perdería el estado generalizado.</li>
+</ol>
+<h2 id="recuperacion-del-sistema"><span style="color: var(--fh-primary-color);">RECUPERACIÓN DEL SISTEMA</span></h2>
+<p>La recuperación del sistema abarca el conjunto de técnicas de diagnóstico y reparación destinadas a devolver la operatividad a un equipo que sufre fallos de arranque, corrupción del sistema de archivos o degradación de componentes físicos.</p>
+<ul>
+<li><strong>Diagnóstico previo de averías (CE 1.6, CE 1.7):</strong></li>
+<li><strong>Fallos de hardware en el POST:</strong> Se identifican mediante códigos acústicos (<em>beeps</em>) de la placa base, LEDs de estado (CPU, DRAM, VGA, BOOT) o códigos hexadecimales.</li>
+<li><strong>Diagnóstico de memoria RAM:</strong> Fallos aleatorios, bloqueos o pantallas azules (<em>BSOD</em>) suelen deberse a celdas defectuosas, verificables mediante pruebas exhaustivas de lectura/escritura como <strong>Memtest86+</strong>.</li>
+<li><strong>Estado del almacenamiento (S.M.A.R.T.):</strong> Tecnología integrada en discos HDD y SSD que monitoriza parámetros físicos (sectores reasignados, temperatura, desgaste de celdas NAND) consultables con utilidades como <code>smartctl</code> o <em>CrystalDiskInfo</em>.</li>
+<li><strong>Reparación lógica del arranque y sistema de archivos:</strong></li>
+<li><strong>Windows (WinRE):</strong> Entorno de recuperación que permite reparar el registro de arranque maestro, el sector de arranque y el almacén de configuración de arranque (<strong>BCD</strong>) sin reinstalar el sistema, así como corregir errores lógicos con <code>chkdsk</code>.</li>
+<li><strong>GNU/Linux:</strong> Uso de entornos <em>Live</em> para analizar y reparar sistemas de archivos desmontados con <code>fsck</code> y reinstalar el gestor <strong>GRUB2</strong> accediendo al sistema instalado mediante <code>chroot</code>.</li>
+<li><strong>Restauración de imágenes desde distintas ubicaciones (CE 3.6):</strong></li>
+<li><strong>Local:</strong> Desde una partición oculta de recuperación en el mismo disco o desde una unidad externa USB.</li>
+<li><strong>En red (Unicast vs. Multicast):</strong> Arrancando el cliente por PXE desde un servidor (FOG, WDS o Clonezilla Server). En despliegues simultáneos a un aula completa, el modo <strong>Multicast</strong> envía un único flujo de datos a toda la subred, evitando saturar el ancho de banda que colapsaría con múltiples envíos individuales (<em>Unicast</em>).</li>
+</ul>
+<h3 id="guia-abreviada-de-laboratorio_4">Guía abreviada de laboratorio</h3>
+<h4 id="escenario-a-diagnostico-de-hardware-y-reparacion-de-arranque-en-windows-winre">Escenario A: Diagnóstico de hardware y reparación de arranque en Windows (WinRE)</h4>
+<ol>
+<li><strong>Descartar fallo físico:</strong> Si el sistema presenta reinicios inesperados, arrancar <strong>Memtest86+</strong> desde USB durante al menos una pasada completa para descartar errores en la RAM, y consultar los atributos <strong>S.M.A.R.T.</strong> del disco.</li>
+<li><strong>Acceder a WinRE:</strong> Arrancar desde el medio de instalación de Windows, pulsar <em>Reparar el equipo → Solucionar problemas → Símbolo del sistema</em>.</li>
+<li><strong>Verificar el sistema de archivos:</strong> Ejecutar <code>chkdsk C: /f /r</code> para localizar y reparar errores lógicos o sectores defectuosos.</li>
+<li><strong>Reconstruir el arranque:</strong> Ejecutar secuencialmente los comandos de reparación del gestor:
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bootrec /fixmbr
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>bootrec /fixboot
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>bootrec /rebuildbcd
+</span></code></pre></div>
+   <em>(Nota: Si el sistema es UEFI y <code>rebuildbcd</code> falla, regenerar los archivos de arranque con <code>bcdboot C:\Windows /s S: /f UEFI</code>, siendo <code>S:</code> la letra previamente asignada a la partición ESP mediante <code>diskpart</code>).</em></li>
+</ol>
+<h4 id="escenario-b-restauracion-completa-desde-imagen-externa-o-red">Escenario B: Restauración completa desde imagen externa o red</h4>
+<ol>
+<li><strong>Iniciar el entorno de rescate:</strong> Arrancar el equipo averiado desde el USB de <strong>Clonezilla Live</strong> (o arrancar mediante <strong>PXE</strong> si se restaura desde servidor de red).</li>
+<li><strong>Conectar al origen de la imagen:</strong> Seleccionar <code>device-image</code> y elegir <code>local_dev</code> (si la imagen está en un disco USB) o <code>ssh_server</code> / <code>samba_server</code> / <code>nfs_server</code> (si reside en un repositorio de red).</li>
+<li><strong>Seleccionar operación de volcado:</strong> Elegir <code>restoredisk</code> (para restaurar todo el disco) o <code>restoreparts</code> (para restaurar solo la partición del sistema operativo).</li>
+<li><strong>Elegir imagen y disco destino:</strong> Seleccionar la carpeta de la imagen previamente validada y marcar el disco duro interno destino (<code>sda</code> o <code>nvme0n1</code>).</li>
+<li><strong>Ejecutar la restauración:</strong> Confirmar las advertencias de sobrescritura de datos, esperar a que finalice el volcado de bloques y reiniciar el equipo retirando el medio externo.</li>
+</ol>
+<h3 id="soportes-de-memoria-auxiliarspan"><span style="color: var(--fh-secondary-color);">SOPORTES DE MEMORIA AUXILIAR&lt;/span</h3>
+<p>Los soportes de memoria auxiliar (o almacenamiento secundario) permiten conservar datos e imágenes de software de forma persistente sin alimentación eléctrica. Elegir el soporte adecuado determina la velocidad de despliegue y la seguridad frente a pérdidas de datos.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Soporte</th>
+<th style="text-align: left;">Tecnología / Interfaz</th>
+<th style="text-align: left;">Características técnicas</th>
+<th style="text-align: left;">Función y escenario de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Memoria Flash USB</strong></td>
+<td style="text-align: left;">NAND Flash (USB 3.0 / 3.2 / USB4)</td>
+<td style="text-align: left;">Alta portabilidad, regrabable, tasas de transferencia de 5 a 40 Gbps.</td>
+<td style="text-align: left;">Creación de medios de instalación (<em>Live USB</em>) y transporte de herramientas de diagnóstico.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SSD (Estado Sólido)</strong></td>
+<td style="text-align: left;">NAND Flash (SATA III, M.2 NVMe PCIe)</td>
+<td style="text-align: left;">Sin partes móviles, latencia mínima, lecturas secuenciales de 500 a 7.000+ MB/s.</td>
+<td style="text-align: left;">Unidad principal del sistema operativo y almacenamiento intermedio de imágenes de trabajo rápido.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HDD (Disco Magnético)</strong></td>
+<td style="text-align: left;">Platos magnéticos (SATA III, SAS)</td>
+<td style="text-align: left;">Gran capacidad a bajo coste por GB; velocidades limitadas (80-160 MB/s) y sensibilidad mecánica.</td>
+<td style="text-align: left;">Repositorio local masivo para almacenar copias de seguridad e imágenes completas históricas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Soportes Ópticos</strong></td>
+<td style="text-align: left;">Láser (CD, DVD, Blu-ray)</td>
+<td style="text-align: left;">Capacidad fija (4,7 GB DVD / 25-50 GB BD). En formato ROM/R son inmutables tras grabarse.</td>
+<td style="text-align: left;">Discos de rescate de solo lectura inmunes a infecciones por malware o borrado accidental.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Almacenamiento en Red</strong></td>
+<td style="text-align: left;">NAS / SAN (SMB, NFS, iSCSI sobre Ethernet)</td>
+<td style="text-align: left;">Acceso concurrente desde múltiples clientes, redundancia mediante RAID y gestión centralizada.</td>
+<td style="text-align: left;">Repositorio estándar en empresas y aulas para desplegar imágenes simultáneamente.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Protocolos inalámbricos en tareas auxiliares (CE 1.9):</strong> Cuando no se dispone de conectividad cableada para transferir controladores o herramientas ligeras, se emplean estándares <strong>IEEE 802.11 (Wi-Fi)</strong> —incluyendo <em>Wi-Fi Direct</em> para enlace directo entre dos dispositivos sin router— y <strong>Bluetooth</strong> para conectar teclados o ratones de diagnóstico en equipos con puertos USB dañados o deshabilitados.</li>
+</ul>
+<h3 id="laboratorio-soportes-de-memoria"><span style="color: var(--fh-secondary-color);"><mark class="critic"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M348.8 32C340.7 46.1 336 62.5 336 80v16H64v224h272v64H64c-35.3 0-64-28.7-64-64V96c0-35.3 28.7-64 64-64zM336 432c0 17.5 4.7 33.9 12.8 48H120c-13.3 0-24-10.7-24-24s10.7-24 24-24zm96-400h96c26.5 0 48 21.5 48 48v352c0 26.5-21.5 48-48 48h-96c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48m24 64c-13.3 0-24 10.7-24 24s10.7 24 24 24h48c13.3 0 24-10.7 24-24s-10.7-24-24-24zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24h48c13.3 0 24-10.7 24-24s-10.7-24-24-24zm56 144a32 32 0 1 0-64 0 32 32 0 1 0 64 0"/></svg></span> LABORATORIO SOPORTES DE MEMORIA</mark></span></h3>
+<p>🚧 <em>RESTAURAR SISTEMA DESDE UN NAS</em> 🚧</p>
+<ol>
+<li><strong>Evaluar requisitos de capacidad y velocidad:</strong> Calcular el tamaño de la imagen o instalador (mínimo 8-16 GB para sistemas operativos actuales; &gt;100 GB para repositorios de imágenes).</li>
+<li><strong>Preparar el soporte físico:</strong> Conectar la unidad externa a un puerto acorde a su estándar (identificar puertos USB 3.x por el color azul o el logotipo <em>SS - SuperSpeed</em> para evitar cuellos de botella).</li>
+<li><strong>Verificar el estado y formato:</strong> Comprobar mediante el administrador de discos o <code>lsblk</code> / <code>fdisk -l</code> que el dispositivo es reconocido con su capacidad real y formatearlo con un sistema de archivos compatible con el tamaño de los ficheros (exFAT o NTFS para archivos mayores de 4 GiB; FAT32 para particiones de arranque UEFI).</li>
+<li><strong>Validar conectividad auxiliar:</strong> En caso de usar almacenamiento en red, verificar el enlace físico Ethernet y comprobar el acceso al recurso compartido (<code>\\servidor\imagenes</code> o montaje NFS) antes de iniciar procesos de lectura/escritura.</li>
+</ol>
+<h2 id="creacion-de-imagenes"><span style="color: var(--fh-secondary-color);">CREACIÓN DE IMÁGENES</span></h2>
+<p>Una imagen de sistema es un archivo contenedor que almacena la réplica exacta de un disco duro completo o de una o varias particiones en un instante determinado, permitiendo restaurar o clonar el sistema posteriormente.</p>
+<ul>
+<li><strong>Métodos de captura:</strong></li>
+<li><strong>Clonación inteligente (<em>Smart Imaging</em>):</strong> La herramienta lee la estructura del sistema de archivos (NTFS, ext4) y copia únicamente los bloques ocupados por datos activos, omitiendo el espacio vacío y archivos de paginación/hibernación. Es rápida y genera ficheros compactos.</li>
+<li><strong>Clonación sector a sector (<em>Raw Imaging</em>):</strong> Copia todos los sectores físicos del disco bit a bit, incluyendo espacio libre. Se usa cuando el sistema de archivos es desconocido, está cifrado o requiere análisis forense.</li>
+<li><strong>Modos de ejecución:</strong></li>
+<li><strong>Captura en frío (<em>Cold Imaging</em>):</strong> Se realiza arrancando el equipo desde un entorno externo (Live USB Linux o WinPE) para garantizar que el sistema de archivos está desmontado y ningún fichero está bloqueado en escritura.</li>
+<li><strong>Captura en caliente (<em>Hot Imaging</em>):</strong> Se efectúa con el sistema operativo en ejecución mediante instantáneas de volumen (<em>VSS - Volume Shadow Copy Service</em> en Windows o <em>LVM Snapshots</em> en Linux).</li>
+<li><strong>Estrategias de copia:</strong> <strong>Completa</strong> (contiene todo el sistema; independiente), <strong>Incremental</strong> (solo guarda cambios respecto a la última copia de cualquier tipo) y <strong>Diferencial</strong> (guarda cambios respecto a la última copia completa).</li>
+<li><strong>Herramientas habituales:</strong> <strong>Clonezilla</strong> (software libre basado en <code>partclone</code>), <strong>FOG Project</strong> (gestión centralizada en red mediante PXE), <strong>DISM</strong> (utilidad nativa de Windows para capturar imágenes <code>.wim</code>) y <strong>Macrium Reflect</strong>.</li>
+</ul>
+<h3 id="guia-abreviada-de-laboratorio_5">Guía abreviada de laboratorio</h3>
+<p><em>(Ejemplo de captura en frío mediante Clonezilla Live)</em></p>
+<ol>
+<li><strong>Arrancar el entorno de captura:</strong> Iniciar el equipo modelo (ya generalizado con Sysprep) desde un USB con <strong>Clonezilla Live</strong> y conectar un disco externo USB de destino con espacio suficiente.</li>
+<li><strong>Seleccionar modo de operación:</strong> Elegir <code>device-image</code> (trabajar con discos/particiones hacia un archivo de imagen) y seleccionar <code>local_dev</code> para montar el repositorio local.</li>
+<li><strong>Designar el repositorio de almacenamiento:</strong> Seleccionar la partición del disco externo USB donde se guardará la imagen y confirmar el directorio raíz (<code>/home/partimag</code>).</li>
+<li><strong>Configurar la tarea de captura:</strong> Elegir el modo <code>Beginner</code>, seleccionar la opción <code>savedisk</code> (guardar disco completo como imagen) o <code>saveparts</code> (solo particiones específicas) y asignar un nombre descriptivo a la imagen (ej. <code>aula01-win11-base</code>).</li>
+<li><strong>Seleccionar origen y compresión:</strong> Marcar el disco duro interno del equipo (<code>sda</code> o <code>nvme0n1</code>), elegir la compresión estándar (<code>zstd</code> o <code>gzip</code>) y activar la comprobación de integridad posterior (<code>-c</code>).</li>
+<li><strong>Confirmar y ejecutar:</strong> Aceptar las confirmaciones de inicio para que <code>partclone</code> lea los bloques ocupados y genere los archivos de imagen en el soporte externo.</li>
+</ol>
 <!--
 ## <span style="color: var(--fh-primary-color);">INSTALACIÓN DEL SISTEMA OPERATIVO</span>
 
