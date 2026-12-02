@@ -2505,9 +2505,9 @@ spec:
 <details class="question">
 <summary>INSTALACIÓN DE HELM EN K3s</summary>
 <p>Aunque K3s incluye internamente un controlador para desplegar manifiestos de Helm (<code>HelmChart</code>), <strong>no trae el comando <code>**helm**</code> preinstalado</strong>. Podemos instalarlo usando el script oficial recomendado en la <a href="https://helm.sh/es/docs/v3/intro/install/">documentación oficial de Helm</a>:</p>
-<div class="language-bash highlight"><span class="filename">Script de instalación del CLI de Helm:</span><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>-o<span class="w"> </span>get<span class="se">\_</span>helm.sh<span class="w"> </span>https://githubusercontent.com<span class="w">  </span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>get<span class="se">\_</span>helm.sh<span class="w">  </span>
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>./get<span class="se">\_</span>helm.sh
+<div class="language-bash highlight"><span class="filename">Script de instalación del CLI de Helm:</span><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>-o<span class="w"> </span>get_helm.sh<span class="w"> </span>https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>get_helm.sh
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>./get_helm.sh
 </span></code></pre></div>
 <p>Por defecto, Helm busca la configuración del clúster en <code>~/.kube/config</code>, mientras que K3s la guarda en <code>/etc/rancher/k3s/k3s.yaml</code>. Por lo tando, debemos conectar Helm con nuestro clúster manualmente.</p>
 <div class="language-bash highlight"><span class="filename">Exportamos la ruta de K3s para que Helm pueda comunicarse con el clúster:</span><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span>/etc/rancher/k3s/k3s.yaml<span class="w">  </span>
@@ -2596,7 +2596,7 @@ swapoff -a
 exit
 </code></pre></div>
 </div>
-<p>Ahora ya podemos ir a nuestro navegador (desde un PC que tenga conectividad con los nodos de nuestro clúster) y podemos ver la interfaz de Grafana usando la dirección <code>http://&lt;IP_NODO_MAESTRO&gt;:52222</code>. Tras iniciar sesión, iremos al menú lateral izquierdo, al apartado de <strong>"Connnections"</strong>:</p>
+<p>Ahora ya podemos ir a nuestro navegador (desde un PC que tenga conectividad con los nodos de nuestro clúster) y podemos ver la interfaz de Grafana usando la dirección <code>http://&lt;IP_NODO_MAESTRO&gt;:52222</code>. Iniciamos sesión con las credenciales que definicmos en el obejto <code>secret</code>.</p>
 <figure>
     <img alt="Captura Connections" src="https://res.cloudinary.com/dp56lzsjs/image/upload/v1791448140/azarquiel_wmlwlc.png" width="400" />
     <small><figcaption>Conections en Grafana</figcaption></small>
