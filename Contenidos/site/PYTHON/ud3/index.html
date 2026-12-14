@@ -809,6 +809,8 @@
       
         
       
+        
+      
     
     
     
@@ -1004,6 +1006,34 @@
     
   
     UD4. Frameworks CSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../WEB/ud5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD5. Diseños con Javascript
   
 
     
@@ -1704,7 +1734,7 @@
 <li>Es ligero y fácil de leer.</li>
 <li>Se integra muy bien con JavaScript.</li>
 <li>Está soportado ampliamente por todos los lenguajes.</li>
-<li>Es muy cómodo de usar con Python y FastAPI.</li>
+<li>Es muy cómodo de usar con Python.</li>
 </ul>
 <div class="language-json highlight"><span class="filename">Ejemplo de archivo JSON:</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
@@ -1713,7 +1743,7 @@
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">&quot;stock&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>FastAPI valida automáticamente datos JSON y genera documentación <em>OpenAPI</em> basada en ellos.</p>
+<p>Además de esto, algunos frameworks como FastAPI, validan datos JSON y generan automáticamente documentación <em>OpenAPI</em> basada en ellos.</p>
 <h2 id="principales-frameworks-python-para-apis"><span style="color: var(--pcp-primary-color);">PRINCIPALES FRAMEWORKS PYTHON PARA APIs</span></h2>
 <p>Al crear aplicaciones web en Python, hay tres opciones de frameworks que destacan sobre el resto: <strong>Django</strong>, <strong>Flask</strong> y <strong>FastAPI</strong>. Cada uno aporta fortalezas, limitaciones y contextos de uso distintos, como vemos en la siguiente tabla:</p>
 <figure>
@@ -1758,7 +1788,7 @@
 <p><strong>Uvicorn</strong> es una librería de Python que actúa como servidor web asíncorno (ASGI) de alto rendimiento y se utiliza para ejecutar aplicaciones web y APIs, como las creadas con FastAPI. En caso de que instalemos <em>fastapi</em> y <em>uvicorn</em> por separado, este se usa <strong>desde la línea de comandos</strong> para levantar un servidor local en nustra máquina y poder probar el funcionamiento de la API.</p>
 <p>Por ejemplo, si tu archivo se llama <em>"main.py"</em> y tu API se llama <em>"app"</em>, ejecutaríamos: <code>uvicorn main:app --reload</code>.</p>
 </div>
-<p>FastAPI solo puede usarse con Python 3.6 o superior.</p>
+<p>FastAPI solo puede usarse con <strong>Python 3.11 o superior</strong>.</p>
 <p>Para utilizarlo, comúnmente se solían instalar dos librerías: <code>fastapi</code> y <code>uvicorn</code>. Pero más recientemente se lanzó el paquete <code>fastapi[standard]</code>, que incluye FastAPI, Uvicorn y otras dependencias recomendadas.</p>
 <p>Por lo tanto, para usarlo, únicamente debemos instalar:</p>
 <div class="language-text highlight"><pre><span></span><code>pip install fastapi[standard]
@@ -1810,10 +1840,31 @@ app = FastAPI()
 def bienvenida():
     return {&quot;Hola desde FastAPI!&quot;}
 </code></pre></div>
-<h3 id="laboratorio-practico-mi-primera-api-rest"><span style="color: var(--pcp-secondary-color);"><mark class="critic"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.25.18.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span> LABORATORIO PRÁCTICO: MI PRIMERA API REST</mark></span></h3>
-<h3 id="validacion-de-datos-con-pydantic"><span style="color: var(--pcp-secondary-color);"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23.826 17.316-4.23-5.866-6.847-9.496c-.348-.48-1.151-.48-1.497 0l-6.845 9.494-4.233 5.868a.925.925 0 0 0 .46 1.417l11.078 3.626h.002a.92.92 0 0 0 .572 0h.002l11.077-3.626c.28-.092.5-.31.59-.592a.92.92 0 0 0-.13-.825h.002ZM12.001 4.07l4.44 6.158-4.152-1.36c-.032-.01-.066-.008-.098-.016a1 1 0 0 0-.096-.016c-.032-.004-.062-.016-.094-.016s-.062.012-.094.016a1 1 0 0 0-.096.016c-.032.006-.066.006-.096.016L7.59 10.221l-.026.008 4.44-6.158h-.002Zm-6.273 8.7 4.834-1.583.516-.168v9.19L2.41 17.372l3.317-4.6Zm7.197 7.437V11.02l5.35 1.752 3.316 4.598-8.666 2.838Z"/></svg></span> VALIDACIÓN DE DATOS CON PYDANTIC</span></h3>
+<p>Se puede consultar la <a href="https://fastapi.tiangolo.com/" target="_blank"><strong>Documentación Oficial de FastAPI</strong></a> para ver todas las opciones de configuración que permite. Nosotros vamos a ver algunas de las más comunes en la siguiente práctica.</p>
+<figure style="float:right;">
+    <img alt="Logo FastAPI" src="https://cdn.iconscout.com/icon/free/png-512/free-api-rapida-icon-svg-download-png-14550472.png" width="130" />
+    <small><figcaption>Logo FastAPI</figcaption></small>
+</figure>
+<h3 id="laboratorio-practico-1-mi-primera-api-rest"><span style="color: var(--pcp-secondary-color);"><mark class="critic"><span style="color: var(--pcp-cuaternary-color);"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .039c-6.627 0-12 5.354-12 11.96-.001 6.606 5.372 11.963 12 11.962S24.001 18.605 24 12 18.627.039 12 .039m-.829 5.415h7.55l-7.58 5.329h5.182L5.28 18.543Q8.226 12 11.171 5.455"/></svg></span></span> <strong>LABORATORIO PRÁCTICO 1</strong>: MI PRIMERA API REST</mark></span></h3>
+<p>Ahora que conocemos las principales características de FastAPI y hemos visto el ejemplo práctico de una API mínima, vamos a arremangarnos y a crear nuestra propia API, haciendo algo más complejo.</p>
+<p>En primer lugar, como en todo proyecto Python, debemos crear un entorno virtual nuevo (en mi caso lo he llamaco <code>envAPI</code>). Y tendremos un arbol de directorios similar al siguiente:</p>
+<div class="language-bash highlight"><span class="filename">Arbol de ficheros propuesto:</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>└──<span class="w"> </span>📁api_rest
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>└──<span class="w"> </span>📁envAPI
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>└──<span class="w"> </span>📁primeraAPI
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span>├──<span class="w"> </span>main.py
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span>├──<span class="w"> </span>notas.csv
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span>└──<span class="w"> </span>cliente1.http
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span>└──<span class="w"> </span>requirements.txt
+</span></code></pre></div>
+<h3 id="laboratorio-practico-2-validacion-de-datos-con-pydantic"><span style="color: var(--pcp-secondary-color);"><mark class="critic"><span style="color: var(--pcp-cuaternary-color);"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .039c-6.627 0-12 5.354-12 11.96-.001 6.606 5.372 11.963 12 11.962S24.001 18.605 24 12 18.627.039 12 .039m-.829 5.415h7.55l-7.58 5.329h5.182L5.28 18.543Q8.226 12 11.171 5.455"/></svg></span> + <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23.826 17.316-4.23-5.866-6.847-9.496c-.348-.48-1.151-.48-1.497 0l-6.845 9.494-4.233 5.868a.925.925 0 0 0 .46 1.417l11.078 3.626h.002a.92.92 0 0 0 .572 0h.002l11.077-3.626c.28-.092.5-.31.59-.592a.92.92 0 0 0-.13-.825h.002ZM12.001 4.07l4.44 6.158-4.152-1.36c-.032-.01-.066-.008-.098-.016a1 1 0 0 0-.096-.016c-.032-.004-.062-.016-.094-.016s-.062.012-.094.016a1 1 0 0 0-.096.016c-.032.006-.066.006-.096.016L7.59 10.221l-.026.008 4.44-6.158h-.002Zm-6.273 8.7 4.834-1.583.516-.168v9.19L2.41 17.372l3.317-4.6Zm7.197 7.437V11.02l5.35 1.752 3.316 4.598-8.666 2.838Z"/></svg></span></span> <strong>LABORATORIO PRÁCTICO 2</strong>: VALIDACIÓN DE DATOS CON PYDANTIC</mark></span></h3>
+<figure style="float:right;">
+    <img alt="Logo Pydantic" src="https://cdn.iconscout.com/icon/free/png-512/free-pidantico-icon-svg-download-png-14548855.png" width="150" />
+    <small><figcaption>Logo Pydantic</figcaption></small>
+</figure>
+<h4 id="introduccion-a-pydantic"><span style="color: var(--pcp-tertiary-color);">INTRODUCCIÓN A PYDANTIC</span></h4>
 <p>Cuando trabajamos con APIs, los <strong>datos</strong> que llegan desde clientes <strong>externos no son fiables</strong>. Pueden venir incompletos, con tipos incorrectos o con valores que no cumplen las reglas del negocio de la API.</p>
-<p>Para resolver este problema de forma automática, FastAPI utiliza <strong>Pydantic</strong>. Pydantic es una librería Python que permite definir modelos de estructura de datos en clases y además se encarga de verificar los tipos de datos, realizar conversiones automáticas y generar errores detallados si la validación falla. Si entramos más en detalle:</p>
+<p>Para <strong>resolver este problema</strong> de forma automática, FastAPI utiliza <strong>Pydantic</strong>. Pydantic es una <strong>librería Python</strong> que permite definir modelos de estructura de datos en clases y además se encarga de verificar los tipos de datos, realizar conversiones automáticas y generar errores detallados si la validación falla.</p>
+<p>Podemos consultar los <a href="https://pydantic.dev/docs/" target="_blank"><strong>Docs Oficiales de Pydantic</strong></a> para entrar más en detalle de todas sus posibilidades; pero a continuación resumimos los <strong>aspectos más relevantes</strong>:</p>
 <ol>
 <li>
 <p><strong>Validación automática de datos</strong>: verifica los tipos de datos (str, int, float, bool, list, dict, etc.), campos obligatorios, valores por defecto, estructuras complejas (listas, objetos anidados), restricciones (mínimos, máximos, longitudes…). Y si algo no se cumplo devuelve un error 422 con los detalles.</p>
@@ -1828,17 +1879,21 @@ def bienvenida():
 </li>
 <li>
 <p><strong>Modelado de estructuras complejas</strong>: Cuando los datos contienen objetos dentro de objetos, listas, relaciones… se necesita una estructura clara y tipada. FastAPI entiende este modelo, valida la anidación y genera documentación automática. Por ejemplo:</p>
-<div class="language-text highlight"><pre><span></span><code>from pydantic import BaseModel
-
-class Direccion(BaseModel):
-calle: str
-ciudad: str
-
-class Usuario(BaseModel):
-nombre: str
-edad: int
-direccion: Direccion
-</code></pre></div>
+<div class="language-python highlight"><span class="filename">Ejemplos de módelos básicos de Pydantic:</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Direccion</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">calle</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">ciudad</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">Usuario</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">nombre</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">edad</span><span class="p">:</span> <span class="nb">int</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="n">direccion</span><span class="p">:</span> <span class="n">Direccion</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">activo</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+</span></code></pre></div>
+<blockquote>
+<p><em>En la clase Usuario, podemos ver que el tipo del campo <code>dirección</code> es a su vez otra clase definida previamente. Y también, que el campo <code>activo</code>, de tipo booleano y si no se indica nada, por defecto tomará el valor <code>True</code>.</em></p>
+</blockquote>
 </li>
 <li>
 <p><strong>Documentación automática</strong>: a través de los modelos Pydantic, FastAPI genera automáticamente documentación interactiva, esquemas OpenAPI y ejemplos de entrada/salida. De modo que cualquier cliente entienda exactamente como utilizar la API. Además mediante las siguientes funcionalidades podemos probar la API sin escribir código adicional:</p>
@@ -1855,6 +1910,77 @@ direccion: Direccion
 </ul>
 </li>
 </ol>
+<h4 id="integrando-pydantic-en-mi-api"><span style="color: var(--pcp-tertiary-color);">INTEGRANDO PYDANTIC EN MI API</span></h4>
+<p>Vamos a complicar, o mejor dicho, hacer mucho más profesional nuestra API. Supongamos que partimos de las importaciones usadas en la práctica anterior, y a ellas vamos a añadirles las siguientes:</p>
+<div class="language-python highlight"><span class="filename">Importamos los modulos que vamos a usar:</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">List</span>
+</span></code></pre></div>
+<p>A continuación definimos la estructura de nuestros objetos, que en este caso será un libro:</p>
+<div class="language-python highlight"><span class="filename">Modelo Pydantic sugerido para un libro:</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Book</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="mi">101</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Identificador único de artículo.&quot;</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;El guardián entre el centeno&quot;</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Título del libro.&quot;</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">stock</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Cantidad de ejemplares de un mismo título.&quot;</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">category</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">&quot;Desconocido&quot;</span><span class="p">,</span> <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Novela Fantástica&quot;</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Categoría a la que pertenece el libro.&quot;</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="mf">35.4</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Precio de venta recomendado.&quot;</span><span class="p">)</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">tax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="mf">0.21</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Impuestos no incluidos en el precio.&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Como vemos, este módelo es mucho más completo que los ejemplos simples que hemos visto anteriormente. Ambos módelos son igual de correctos, solo que en este caso, usamos la función <strong><code>Field()</code></strong> que nos permite añadir metadatos y validaciones de datos a cada campo, para aportar mayor seguridad, limpieza automática de datos y reducción de código para comprobación de errores. En la siguiente tabla vemos que hace cada uno de los atributos utilizados:</p>
+<table>
+<thead>
+<tr>
+<th>ATRIBUTO</th>
+<th>FUNCIÓN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int | None</td>
+<td>Indica una <strong>unión de tipos</strong>, es decir, el campo aceptará un valor de tipo entero o <em>None</em>.</td>
+</tr>
+<tr>
+<td><strong>...</strong></td>
+<td><strong>Validación</strong> de instancia: Indica que el <strong>campo es obligatorio</strong>. No es compatible usarlo combinado con <code>default</code>, ya que lanzaría un <code>TypeError</code>.</td>
+</tr>
+<tr>
+<td>default</td>
+<td><strong>Validación</strong> de instancia:  Asigna un <strong>valor por defecto</strong> si no se especifica nada al crear el objeto. Es como decir que el <strong>campo es opcional</strong> al instanciar el objeto.</td>
+</tr>
+<tr>
+<td>min_length</td>
+<td><strong>Validación</strong> de cadenas: exige que el texto tenga al menos 1 carácter (<strong>evita cadenas vacías</strong>).</td>
+</tr>
+<tr>
+<td>ge</td>
+<td><strong>Validación</strong> numérica (<em>greater than or equal</em>): el número debe ser mayor o igual que 0.</td>
+</tr>
+<tr>
+<td>le</td>
+<td><strong>Validación</strong> numérica (<em>less than or equal</em>): el número debe ser menor o igual que 1.</td>
+</tr>
+<tr>
+<td>examples</td>
+<td><strong>Metadato</strong> de documentación: añade ejemplos de valores válidos en el esquema JSON / Swagger UI.</td>
+</tr>
+<tr>
+<td>description</td>
+<td><strong>Metadato</strong> de documentación: añade una descripción legible del campo para la documentación automática de la API.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="laboratorio-practico-3-persistencia-de-datos-en-mongodb"><span style="color: var(--pcp-secondary-color);"><mark class="critic"><span style="color: var(--pcp-cuaternary-color);"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .039c-6.627 0-12 5.354-12 11.96-.001 6.606 5.372 11.963 12 11.962S24.001 18.605 24 12 18.627.039 12 .039m-.829 5.415h7.55l-7.58 5.329h5.182L5.28 18.543Q8.226 12 11.171 5.455"/></svg></span> + <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23.826 17.316-4.23-5.866-6.847-9.496c-.348-.48-1.151-.48-1.497 0l-6.845 9.494-4.233 5.868a.925.925 0 0 0 .46 1.417l11.078 3.626h.002a.92.92 0 0 0 .572 0h.002l11.077-3.626c.28-.092.5-.31.59-.592a.92.92 0 0 0-.13-.825h.002ZM12.001 4.07l4.44 6.158-4.152-1.36c-.032-.01-.066-.008-.098-.016a1 1 0 0 0-.096-.016c-.032-.004-.062-.016-.094-.016s-.062.012-.094.016a1 1 0 0 0-.096.016c-.032.006-.066.006-.096.016L7.59 10.221l-.026.008 4.44-6.158h-.002Zm-6.273 8.7 4.834-1.583.516-.168v9.19L2.41 17.372l3.317-4.6Zm7.197 7.437V11.02l5.35 1.752 3.316 4.598-8.666 2.838Z"/></svg></span> + <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A74 74 0 0 1 11.91 24h.481a29 29 0 0 1 .51-3.07c.417-.296.604-.463.85-.693a11.34 11.34 0 0 0 3.639-8.464c.01-.814-.103-1.662-.197-2.218m-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405"/></svg></span></span> <strong>LABORATORIO PRÁCTICO 3</strong>: PERSISTENCIA DE DATOS EN MONGODB</mark></span></h3>
+<h4 id="introduccion-a-mongodb"><span style="color: var(--pcp-tertiary-color);">INTRODUCCIÓN A MONGODB</span></h4>
+<p>MongoDB es un <strong>gestor de bases de datos NoSQL</strong> orientado a documentos que guarda la información en estructuras flexibles tipo JSON (internamente en BSON) en lugar de tablas y filas rígidas. Sus características más relevantes son:</p>
+<figure style="float:right; margin-left:1rem;">
+    <img alt="Logo MongoDB" src="https://cdn.iconscout.com/icon/free/png-512/free-mongodb-logo-icon-svg-download-png-2945120.png" width="140" />
+    <small><figcaption>Logo MongoDB</figcaption></small>
+</figure>
+<ul>
+<li><strong>Documentos en lugar de filas</strong>: <strong>cada registro</strong> (fila en SQL) de una BBDD Mongo, es <strong>un documento</strong> que puede tener <strong>distintos campos</strong> (columna en SQL) del tipo <code>clave:valor</code>, que el resto de documentos. Es decir, Mongo <strong>no exige</strong> seguir un <strong>esquema de datos fijo</strong>. </li>
+<li><strong>Colecciones en lugar de tablas</strong>: el equivalente a una Tabla SQL, sería una colección en Mongo. Son agrupaciones lógicas de documentos relacionados, que admiten la creación de índicas, agregaciones y transacciones multidocumento. </li>
+<li><strong>Escalado horizontal y Replica Set</strong>: MongoDB esta pensado para usarse de <strong>forma distribuida</strong> (varios servidores), y es por eso que implementa mecanismos de tolerancia a fallos, como crear varias copias de cada dato o dividir grandes volúmenes de información en fragmentos (<em>sharding</em>).   </li>
+</ul>
+<p>MongoDB es acutalmente el <strong>líder indiscutible</strong> en el "mundo <strong>NoSQL"</strong> y ocupa el <strong>5.º puesto a nivel global</strong> en cuando a BBDD, según el índice de popularidad <em>DB-Engines</em> (solo por detrás de los cuatro gigantes relacionales: Oracle, MySQL, SQL Server y PostgreSQL).</p>
+<h4 id="integrando-mongodb-en-mi-api"><span style="color: var(--pcp-tertiary-color);">INTEGRANDO MONGODB EN MI API</span></h4>
 <blockquote>
 <p><em><small><b>Fuentes: </b><a href="https://jeatzr.github.io/python/" target="_blank">J.Enrique Atiénzar</a>, </small></em>
 <em><small><a href="https://anderfernandez.com/blog/como-crear-api-en-python/" target="_blank">Ander Fernandez</a>, </small></em>

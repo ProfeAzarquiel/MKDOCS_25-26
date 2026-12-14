@@ -948,6 +948,8 @@
       
         
       
+        
+      
     
     
     
@@ -1143,6 +1145,34 @@
     
   
     UD4. Frameworks CSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../WEB/ud5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD5. Diseños con Javascript
   
 
     
@@ -2521,14 +2551,22 @@ spec:
 </span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>helm<span class="w"> </span>list<span class="w"> </span>-A
 </span></code></pre></div>
 </details>
-<p>Antes de nada, comprobamos que nuestro clúster se encuentra funcionando correctamente y todos los nodos están <strong>"Ready"</strong>. También, confirmamos si tenemos <strong>HELM</strong> instalado:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
-</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>
-</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>helm<span class="w"> </span>version
+<h3 id="instalacion-de-stack-prometheus-para-kubernetes"><span style="color: var(--bda-secondary-color);">INSTALACIÓN DE STACK PROMETHEUS PARA KUBERNETES</span></h3>
+<p>El <strong><em>stack de Prometheus</em></strong> para Kubernetes (conocido habitualmente como <code>kube-prometheus-stack</code>) es el <strong>conjunto de herramientas</strong> estándar para <strong>recolectar</strong> métricas, <strong>visualizarlas</strong> y <strong>enviar alertas</strong> en clústeres de Kubernetes.</p>
+<p>Se suele <strong>desplegar mediante</strong> un chart de <strong>Helm</strong> que <strong>automatiza toda la configuración</strong> usando el patrón <em>Prometheus Operator</em>. Sus <strong>componentes principales</strong> son:</p>
+<ul>
+<li><strong>Prometheus</strong>: Recolecta y almacena métricas de series temporales y permite consultarlas con PromQL.</li>
+<li><strong>Prometheus Operator</strong>: Gestiona el ciclo de vida de Prometheus y Alertmanager mediante recursos personalizados (CRDs) como <code>ServiceMonitor</code> o <code>PrometheusRule</code>.</li>
+<li><strong>Grafana</strong>: Muestra los datos en paneles interactivos; el stack ya incluye dashboards listos para Kubernetes.</li>
+<li><strong>Alertmanager</strong>: Gestiona las alertas disparadas y las envía por canales como Slack, Discord, E-mail u otros <em>webhooks</em>.</li>
+<li><strong>Exporters</strong> (<code>node-exporter</code>, <code>kube-state-metrics</code>): Exponen métricas de hardware/sistema de los nodos y del estado interno de los objetos de Kubernetes.</li>
+</ul>
+<p>Para ello, en primer lugar, vamos a comprobar que nuestro clúster se encuentra funcionando correctamente y todos los nodos están <strong>"Ready"</strong>. También, confirmamos si tenemos <strong>HELM</strong> instalado:</p>
+<div class="language-bash highlight"><span class="filename">Consultamos la cantidad y el estado de los nodos de nuestro clúster:</span><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>
+<div class="language-bash highlight"><span class="filename">Verificamos que tenemos Helm instalado:</span><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>helm<span class="w"> </span>version
 </span></code></pre></div>
-<p>Agregamos el paquete (<em>chart</em>) de Prometheus al repositorio de Helm y luego lo actualizamos:</p>
+<p>A continuación, agregamos el paquete (<em>chart</em>) de Prometheus al repositorio de Helm y luego lo actualizamos:</p>
 <div class="language-text highlight"><pre><span></span><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 
 helm repo update
@@ -2601,6 +2639,8 @@ exit
     <img alt="Captura Connections" src="https://res.cloudinary.com/dp56lzsjs/image/upload/v1791448140/azarquiel_wmlwlc.png" width="400" />
     <small><figcaption>Conections en Grafana</figcaption></small>
 </figure>
+<h3 id="crear-y-personalizar-un-dashboard"><span style="color: var(--bda-secondary-color);">CREAR Y PERSONALIZAR UN DASHBOARD</span></h3>
+<h3 id="configurar-alertas-de-monitorizacion"><span style="color: var(--bda-secondary-color);">CONFIGURAR ALERTAS DE MONITORIZACIÓN</span></h3>
 <blockquote>
 <p><small><em>Fuentes: <a href="https://pabpereza.dev/docs/cursos/kubernetes" target="_blank">Pab Pereza</a></em>, </small>
 <small><em><a href="https://kubernetes.io/es/docs/concepts/" target="_blank">Kubernetes Docs</a></em> </small>
